@@ -12,8 +12,6 @@ const links = [
   { href: '/#contact', label: 'Contact' },
 ]
 
-const mobileLinks = links.filter((l) => l.label === 'Blog' || l.label === 'Gallery')
-
 const SECRET = 'spidey'
 
 export function SiteNav() {
@@ -35,15 +33,15 @@ export function SiteNav() {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
-      <nav aria-label="Primary" className="flex items-center justify-between gap-4 px-5 py-4 md:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 bg-background/90 backdrop-blur md:bg-transparent md:backdrop-blur-none md:mix-blend-difference">
+      <nav aria-label="Primary" className="flex items-center justify-between gap-4 px-5 py-2 md:px-10 md:py-4">
         <a href="/" className="font-display text-sm font-extrabold  text-foreground">
           VSA<span className="text-primary">.</span>
         </a>
-        <ul className="flex items-center gap-4 md:hidden">
-          {mobileLinks.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="text-[11px]   text-foreground/80 hover:text-primary">
+        <ul className="flex min-w-0 items-center gap-1 overflow-x-auto md:hidden">
+          {links.map((l) => (
+            <li key={l.href} className="shrink-0">
+              <a href={l.href} className="block px-2 py-3 text-xs text-foreground/80 hover:text-primary">
                 {l.label}
               </a>
             </li>
@@ -65,7 +63,7 @@ export function SiteNav() {
           type="button"
           onClick={() => setMultiverse((m) => !m)}
           aria-pressed={multiverse}
-          className="rounded-full border border-foreground/40 px-3 py-1.5 text-[11px]   text-foreground transition-colors hover:border-primary hover:text-primary"
+          className="hidden md:block rounded-full border border-foreground/40 px-3 py-1.5 text-[11px]   text-foreground transition-colors hover:border-primary hover:text-primary"
         >
           {multiverse ? 'Earth-616' : 'Multiverse'}
         </button>

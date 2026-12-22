@@ -30,7 +30,14 @@ export function SkillsOrbit() {
           </div>
         </div>
 
-        <OrbitDiagram />
+        <ul className="flex flex-wrap gap-2 md:hidden" aria-label="Technical skills">
+          {[...skills.inner, ...skills.outer].map((item) => (
+            <li key={item} className="rounded-full border border-border bg-card px-3 py-2 text-xs">{item}</li>
+          ))}
+        </ul>
+        <div className="hidden md:block">
+          <OrbitDiagram />
+        </div>
       </div>
 
       <div className="mt-24 flex flex-col gap-4 font-display text-4xl font-semibold   md:text-7xl">

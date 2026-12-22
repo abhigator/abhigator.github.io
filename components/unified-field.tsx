@@ -69,8 +69,8 @@ export function UnifiedField() {
       g.globalCompositeOperation = 'lighter'
       const shape = shapes[target.current]
       const wide = w >= 768
-      const cx = w * (wide ? 0.62 : 0.5), cy = h * (wide ? 0.4 : 0.34)
-      const S = Math.min(w * 0.36, h * 0.3)
+      const cx = w * (wide ? 0.62 : 0.5), cy = h * (wide ? 0.4 : 0.56)
+      const S = Math.min(w * (wide ? 0.36 : target.current ? 0.25 : 0.34), h * 0.3)
       const cos = Math.cos(t), sin = Math.sin(t), tc = Math.cos(0.38), ts = Math.sin(0.38)
       for (let i = 0; i < N; i++) {
         const j = i * 3
@@ -99,19 +99,21 @@ export function UnifiedField() {
       }
       g.globalAlpha = 1
       g.globalCompositeOperation = 'source-over'
-      g.fillStyle = '#f3ede2'; g.font = '11px monospace'; g.textAlign = 'center'
+      g.fillStyle = '#f3ede2'; g.font = `${wide ? 11 : 9}px monospace`; g.textAlign = 'center'
       g.fillText('Earth-616 · you are here', cx, cy - S * (target.current ? 0.46 : 0.84))
       if (target.current) {
         WORLDS.forEach(([x0, y, z0], k) => {
           const x = x0 * cos - z0 * sin, z1 = x0 * sin + z0 * cos
           const p = 3 / (3 + y * ts + z1 * tc)
-          g.fillText('Earth-' + EARTHS[k], cx + x * S * p, cy + (y * tc - z1 * ts) * S * p - S * 0.26)
+          g.fillText('Earth-' + EARTHS[k], Math.max(34, Math.min(w - 34, cx + x * S * p)), cy + (y * tc - z1 * ts) * S * p - S * 0.26)
         })
       }
       if (visible && !still) raf = requestAnimationFrame(draw)
     }
     const move = (e: PointerEvent) => { const r = c.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top }
-    const blast = (e: PointerEvent) => {
+    // lift the web once a finger leaves the screen
+    const release = (e: PointerEvent) => { if (e.pointerType !== 'mouse') { m.x = -1e4; m.y = -1e4 } }
+    const blast = (e: MouseEvent) => {
       const r = c.getBoundingClientRect()
       if (e.clientY > r.bottom || (e.target as HTMLElement).closest('a,button')) return
       for (let k = 0; k < vel.length; k++) vel[k] += (R() - 0.5) * 0.22
@@ -125,24 +127,26 @@ export function UnifiedField() {
     })
     io.observe(c)
     const poll = still ? setInterval(draw, 500) : undefined
-    addEventListener('resize', redraw); addEventListener('pointermove', move); addEventListener('pointerdown', blast)
+    addEventListener('resize', redraw); addEventListener('pointermove', move); addEventListener('click', blast)
+    addEventListener('pointerup', release); addEventListener('pointercancel', release)
     return () => {
       cancelAnimationFrame(raf); io.disconnect(); clearInterval(poll)
-      removeEventListener('resize', redraw); removeEventListener('pointermove', move); removeEventListener('pointerdown', blast)
+      removeEventListener('resize', redraw); removeEventListener('pointermove', move); removeEventListener('click', blast)
+      removeEventListener('pointerup', release); removeEventListener('pointercancel', release)
     }
   }, [])
 
   return (
-    <>
+    <div className="relative h-[54svh] md:absolute md:inset-0 md:h-auto">
       <canvas ref={ref} role="img" aria-label={`Particle view of ${MODES[form]}`} className="absolute inset-0 h-full w-full" />
-      <div className="absolute right-5 top-16 z-20 flex rounded-full border border-border bg-background/60 p-1 md:right-10">
+      <div className="absolute left-1/2 top-16 z-20 flex -translate-x-1/2 md:left-auto md:translate-x-0 rounded-full border border-border bg-background/60 p-1 md:right-10">
         {MODES.map((name, i) => (
           <button key={name} type="button" aria-pressed={i === form} onClick={() => choose(i)}
-            className={`rounded-full px-4 py-1.5 text-[11px] ${i === form ? 'bg-primary text-primary-foreground' : 'text-foreground/80'}`}>
+            className={`whitespace-nowrap rounded-full px-4 py-2.5 text-xs md:py-1.5 md:text-[11px] ${i === form ? 'bg-primary text-primary-foreground' : 'text-foreground/80'}`}>
             {name}
           </button>
         ))}
       </div>
-    </>
+    </div>
   )
 }

@@ -6,14 +6,14 @@ export function Hero() {
       <UnifiedField />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
 
-      <div className="pointer-events-none relative z-10 flex flex-1 flex-col justify-between px-5 pb-8 pt-24 md:px-10 [&_a]:pointer-events-auto">
-        <div />
+      <div className="pointer-events-none relative z-10 flex flex-col justify-between px-5 pb-10 md:flex-1 md:px-10 md:pb-8 md:pt-24 [&_a]:pointer-events-auto">
+        <div className="hidden md:block" />
 
         <div className="flex flex-col gap-6">
           <p className="animate-rise text-sm text-accent">
             Your friendly neighbourhood physicist · Variant L-616
           </p>
-          <h1 className="font-display text-[14vw] font-black uppercase tracking-tighter  leading-[0.82]  text-foreground md:text-[11vw]">
+          <h1 className="font-display text-[13vw] font-black uppercase tracking-tighter  leading-[0.82]  text-foreground md:text-[11vw]">
             <span className="block animate-rise" style={{ animationDelay: '100ms' }}>
               V S
             </span>
@@ -26,7 +26,7 @@ export function Hero() {
               className="max-w-xl animate-rise text-pretty text-sm leading-relaxed text-foreground/85 md:text-base"
               style={{ animationDelay: '700ms' }}
             >
-              BS-MS Physics at IISER Mohali. Move to spin a web. Click to snap the field apart. I like problems that cross fields: I run
+              BS-MS Physics at IISER Mohali. Touch or hover to spin a web. Tap to snap the field apart. I like problems that cross fields: I run
               quantum algorithms on molecules, peel quantum materials down to a few atoms, trace light around black
               holes, and map the geometry of the psychedelic brain.
             </p>
