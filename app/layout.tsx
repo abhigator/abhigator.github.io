@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   title: 'V S Abhishek — Physicist Connecting the Sciences',
   description:
     'V S Abhishek is a BS-MS Physics student at IISER Mohali working on quantum algorithms, quantum materials, psychedelic neuroscience, black hole ray tracing and edge AI.',
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
