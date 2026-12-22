@@ -78,7 +78,7 @@ export function SiteFooter() {
 
       <div className="mt-20 flex flex-col justify-between gap-3 border-t border-border pt-6 text-[11px]   text-muted-foreground md:flex-row">
         <span>{'© 2026 V S Abhishek · IISER Mohali'}</span>
-        <span>
+        <span className="hidden md:inline">
           {'psst — type '}
           <kbd className="rounded border border-border px-1.5 py-0.5 text-primary">spidey</kbd>
           {' anywhere'}

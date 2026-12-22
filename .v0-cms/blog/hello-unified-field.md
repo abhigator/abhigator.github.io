@@ -2,7 +2,7 @@
 title: Hello, unified field
 description: Why this site is a web of sciences — and what I plan to write about here.
 date: '2026-12-18'
-status: published
+status: draft
 tags:
   - meta
   - physics

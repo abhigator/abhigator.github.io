@@ -7,7 +7,7 @@ export const currentProjects = [
   {
     ket: 'NIMHANS',
     title: 'Manifold-Based Analysis of Psychedelic Datasets',
-    place: 'NIMHANS, Bengaluru',
+    place: 'NIMHANS, Bengaluru · Dr. Rahul Venugopal',
     field: 'Neuroscience × Geometry',
     note: 'Applying manifold-based approaches to a psychedelic dataset to uncover the low-dimensional geometry hidden in high-dimensional brain data.',
   },
@@ -30,7 +30,7 @@ export const currentProjects = [
 export const research = [
   {
     title: 'Manifold-Based Analysis of Psychedelic Datasets',
-    mentor: '',
+    mentor: 'Dr. Rahul Venugopal',
     place: 'NIMHANS, Bengaluru',
     when: 'Present',
     tag: 'NEURO',
@@ -164,21 +164,34 @@ export const conferences = [
     full: '1st International Conference on Quantum Materials & Devices',
     where: 'INST Mohali',
     when: 'Mar 2026',
-    note: "Inaugural conference under India's National Quantum Mission — superconductivity, spintronics and emerging quantum technologies.",
+    points: [
+      'Participated in the inaugural international conference on Quantum Materials and Devices under India’s National Quantum Mission.',
+      'Attended plenary lectures and technical sessions on quantum materials, quantum devices, superconductivity, spintronics and emerging quantum technologies.',
+      'Discussed current advances and future directions in quantum materials research with researchers and industry experts.',
+    ],
   },
   {
     name: 'NUPC',
     full: 'National Undergraduate Physics Conference',
     where: 'IISER Tirupati',
     when: 'Dec 2025',
-    note: 'Presented a research poster and discussed findings with physicists from institutions across the country.',
+    points: [
+      'Presented a research poster at a conference dedicated to undergraduate physics research.',
+      'Discussed research findings with faculty, researchers and undergraduate physicists from across the country.',
+      'Attended invited talks on emerging areas of physics and interdisciplinary applications.',
+    ],
   },
   {
     name: 'Summer School in Astronomy',
     full: 'IISER Mohali',
     where: 'IISER Mohali',
     when: 'May 2024',
-    note: 'Stellar spectroscopy, the three-body problem, telescope filters and computational celestial mechanics.',
+    points: [
+      'Studied key astronomical concepts, including stellar spectroscopy and the three-body problem.',
+      'Explored different telescope filters and their use in observations.',
+      'Studied mathematical and computational techniques used in celestial mechanics and astrophysics.',
+      'Joined interactive lectures and discussions on observational and theoretical astronomy.',
+    ],
   },
 ]
 

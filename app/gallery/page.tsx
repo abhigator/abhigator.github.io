@@ -19,7 +19,7 @@ export default async function GalleryPage() {
       <main className="px-5 pb-28 pt-32 md:px-10 md:pt-40">
         <SectionHeading title="Gallery" />
         <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground">
-          Illustrations from my research and projects. These are artwork, not measured data. Click any frame to enlarge.
+          Moments of mine, plus illustrations of my research, which are artwork and not measured data. Click any frame to enlarge.
         </p>
         <GalleryGrid
           photos={photos.map((p) => ({
